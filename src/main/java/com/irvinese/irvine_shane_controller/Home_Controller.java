@@ -1,4 +1,21 @@
 package com.irvinese.irvine_shane_controller;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
 public class Home_Controller {
+    @Value("${spring.application.name}")
+    private String appName;
+    @RequestMapping("/")
+    public String index(){
+        System.out.println("Application Name:" + appName);
+        return "index";
+    }
+    @RequestMapping("/about")
+    public String about(){
+        return "about";
+    }
 }
+
