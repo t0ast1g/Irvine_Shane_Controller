@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: IrvineShaneControllerApplication
+  datasource:
+    url: jdbc:mysql://localhost:3306/mystore?createDatabaseIfNotExist=true
+    username: root
+    password: Deltarune(567)
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+payment:
+  gateway: stripe
+
+stripe:
+  apiUrl: https://api.stripe.com
+  enabled: true
+  timeout: 100
+  supported-currencies: USD,EUR,GBP
